@@ -1,0 +1,29 @@
+{% extends "admin/_layout.html" %}
+{% set active = 'dashboard' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block admin_content %}
+<h2 class="section-title">Admin Dashboard</h2>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.total_users }}</div><div class="text-muted">Total Users</div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.total_organizers }}</div><div class="text-muted">Organizers</div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.total_participants }}</div><div class="text-muted">Participants</div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.total_events }}</div><div class="text-muted">Total Events</div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.upcoming_events }}</div><div class="text-muted">Upcoming Events</div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.total_registrations }}</div><div class="text-muted">Registrations</div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.total_venues }}</div><div class="text-muted">Venues</div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.total_categories }}</div><div class="text-muted">Categories</div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.avg_rating or 'N/A' }}</div><div class="text-muted">Average Event Rating</div></div></div>
+</div>
+
+<div class="table-card">
+    <h5 class="mb-3">Events by Category</h5>
+    <table class="table table-sm">
+        <thead><tr><th>Category</th><th>Event Count</th></tr></thead>
+        <tbody>
+        {% for name, count in events_by_category %}
+            <tr><td>{{ name }}</td><td>{{ count }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

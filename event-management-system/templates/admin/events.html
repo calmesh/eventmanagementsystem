@@ -1,0 +1,50 @@
+{% extends "admin/_layout.html" %}
+{% set active = 'events' %}
+{% block title %}Manage Events{% endblock %}
+{% block admin_content %}
+<h2 class="section-title">Events</h2>
+<form method="GET" class="table-card mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-6">
+            <input type="text" name="q" value="{{ search }}" class="form-control" placeholder="Search events">
+        </div>
+        <div class="col-md-3">
+            <select name="status" class="form-select">
+                <option value="">All Statuses</option>
+                {% for s in ['DRAFT','PUBLISHED','CANCELLED','COMPLETED'] %}
+                <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3"><button class="btn btn-outline-primary w-100" type="submit">Filter</button></div>
+    </div>
+</form>
+
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Event</th><th>Organizer</th><th>Date</th><th>Venue</th><th>Status</th><th>Seats</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for event in events %}
+        <tr>
+            <td>{{ event.event_name }}</td>
+            <td>{{ event.organizer.name }}</td>
+            <td>{{ event.event_date.strftime('%d %b %Y') }}</td>
+            <td>{{ event.venue.venue_name }}</td>
+            <td><span class="badge badge-status-{{ event.status }}">{{ event.status }}</span></td>
+            <td>{{ event.available_seats }}/{{ event.capacity }}</td>
+            <td>
+                <a href="{{ url_for('admin.event_detail', event_id=event.event_id) }}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-eye"></i></a>
+                <a href="{{ url_for('admin.edit_event', event_id=event.event_id) }}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></a>
+                <form method="POST" action="{{ url_for('admin.delete_event', event_id=event.event_id) }}" class="d-inline" data-confirm="Delete this event permanently?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted">No events found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

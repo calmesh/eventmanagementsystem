@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+instance/
+*.db
+.vscode/
+.idea/
+event_management_backup.sql

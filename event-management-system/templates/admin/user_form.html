@@ -1,0 +1,42 @@
+{% extends "admin/_layout.html" %}
+{% set active = 'users' %}
+{% block title %}{{ 'Edit User' if mode == 'edit' else 'Add User' }}{% endblock %}
+{% block admin_content %}
+<h2 class="section-title">{{ 'Edit User' if mode == 'edit' else 'Add User' }}</h2>
+<div class="table-card">
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="row g-3">
+            <div class="col-md-6">
+                {{ form.name.label(class="form-label") }}
+                {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else "")) }}
+                {% for error in form.name.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else "")) }}
+                {% for error in form.email.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+                {{ form.phone.label(class="form-label") }}
+                {{ form.phone(class="form-control") }}
+            </div>
+            <div class="col-md-6">
+                {{ form.role.label(class="form-label") }}
+                {{ form.role(class="form-select") }}
+            </div>
+            <div class="col-md-6">
+                {{ form.status.label(class="form-label") }}
+                {{ form.status(class="form-select") }}
+            </div>
+            <div class="col-md-6">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else "")) }}
+                {% for error in form.password.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Save User</button>
+        <a href="{{ url_for('admin.users') }}" class="btn btn-outline-secondary mt-3">Cancel</a>
+    </form>
+</div>
+{% endblock %}

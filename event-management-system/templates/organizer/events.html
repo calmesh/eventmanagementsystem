@@ -1,0 +1,46 @@
+{% extends "organizer/_layout.html" %}
+{% set active = 'events' %}
+{% block title %}My Events{% endblock %}
+{% block organizer_content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="section-title mb-0">My Events</h2>
+    <a href="{{ url_for('organizer.create_event') }}" class="btn btn-primary"><i class="fa-solid fa-plus me-1"></i>Create Event</a>
+</div>
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Status</th><th>Seats</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for event in events %}
+        <tr>
+            <td><a href="{{ url_for('events.event_details', event_id=event.event_id) }}">{{ event.event_name }}</a></td>
+            <td>{{ event.event_date.strftime('%d %b %Y') }}</td>
+            <td>{{ event.venue.venue_name }}</td>
+            <td><span class="badge badge-status-{{ event.status }}">{{ event.status }}</span></td>
+            <td>{{ event.available_seats }}/{{ event.capacity }}</td>
+            <td>
+                <a href="{{ url_for('organizer.edit_event', event_id=event.event_id) }}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></a>
+                {% if event.status == 'DRAFT' %}
+                <form method="POST" action="{{ url_for('organizer.publish_event', event_id=event.event_id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-success"><i class="fa-solid fa-check"></i></button>
+                </form>
+                {% endif %}
+                {% if event.status != 'CANCELLED' %}
+                <form method="POST" action="{{ url_for('organizer.cancel_event', event_id=event.event_id) }}" class="d-inline" data-confirm="Cancel this event?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-warning"><i class="fa-solid fa-ban"></i></button>
+                </form>
+                {% endif %}
+                <form method="POST" action="{{ url_for('organizer.delete_event', event_id=event.event_id) }}" class="d-inline" data-confirm="Delete this event permanently?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted">You haven't created any events yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

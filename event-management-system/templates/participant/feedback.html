@@ -1,0 +1,23 @@
+{% extends "participant/_layout.html" %}
+{% set active = 'feedback' %}
+{% block title %}My Feedback{% endblock %}
+{% block participant_content %}
+<h2 class="section-title">My Feedback</h2>
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Event</th><th>Rating</th><th>Comment</th><th>Submitted</th></tr></thead>
+        <tbody>
+        {% for f in items %}
+        <tr>
+            <td>{{ f.event.event_name }}</td>
+            <td>{{ f.rating }}/5</td>
+            <td>{{ f.comment or '-' }}</td>
+            <td>{{ f.submitted_at.strftime('%d %b %Y') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted">You haven't submitted any feedback yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

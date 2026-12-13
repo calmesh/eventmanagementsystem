@@ -1,0 +1,28 @@
+{% extends "organizer/_layout.html" %}
+{% set active = 'dashboard' %}
+{% block title %}Organizer Dashboard{% endblock %}
+{% block organizer_content %}
+<h2 class="section-title">Organizer Dashboard</h2>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-4"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.my_events }}</div><div class="text-muted">My Events</div></div></div>
+    <div class="col-6 col-lg-4"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.upcoming_events }}</div><div class="text-muted">Upcoming Events</div></div></div>
+    <div class="col-6 col-lg-4"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.total_registrations }}</div><div class="text-muted">Total Registrations</div></div></div>
+    <div class="col-6 col-lg-4"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.total_participants }}</div><div class="text-muted">Unique Participants</div></div></div>
+    <div class="col-6 col-lg-4"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.avg_rating or 'N/A' }}</div><div class="text-muted">Average Rating</div></div></div>
+    <div class="col-6 col-lg-4"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.total_present }} / {{ stats.total_absent }}</div><div class="text-muted">Present / Absent</div></div></div>
+</div>
+
+<div class="table-card">
+    <h5 class="mb-3">Recent Events</h5>
+    <table class="table table-sm">
+        <thead><tr><th>Event</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for e in recent_events %}
+        <tr><td>{{ e.event_name }}</td><td>{{ e.event_date.strftime('%d %b %Y') }}</td><td><span class="badge badge-status-{{ e.status }}">{{ e.status }}</span></td></tr>
+        {% else %}
+        <tr><td colspan="3" class="text-center text-muted">No events yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

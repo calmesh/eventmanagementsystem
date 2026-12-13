@@ -1,0 +1,38 @@
+{% extends "admin/_layout.html" %}
+{% set active = 'registrations' %}
+{% block title %}Registrations{% endblock %}
+{% block admin_content %}
+<h2 class="section-title">All Registrations</h2>
+<form method="GET" class="table-card mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-6">
+            <input type="text" name="q" value="{{ search }}" class="form-control" placeholder="Search participant or event">
+        </div>
+        <div class="col-md-3">
+            <select name="status" class="form-select">
+                <option value="">All Statuses</option>
+                <option value="REGISTERED" {% if status == 'REGISTERED' %}selected{% endif %}>Registered</option>
+                <option value="CANCELLED" {% if status == 'CANCELLED' %}selected{% endif %}>Cancelled</option>
+            </select>
+        </div>
+        <div class="col-md-3"><button class="btn btn-outline-primary w-100" type="submit">Filter</button></div>
+    </div>
+</form>
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Participant</th><th>Event</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for r in registrations %}
+        <tr>
+            <td>{{ r.participant.name }} <br><small class="text-muted">{{ r.participant.email }}</small></td>
+            <td>{{ r.event.event_name }}</td>
+            <td>{{ r.registration_date.strftime('%d %b %Y %I:%M %p') }}</td>
+            <td><span class="badge {{ 'text-bg-success' if r.status == 'REGISTERED' else 'text-bg-secondary' }}">{{ r.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted">No registrations found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

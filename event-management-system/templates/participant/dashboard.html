@@ -1,0 +1,31 @@
+{% extends "participant/_layout.html" %}
+{% set active = 'dashboard' %}
+{% block title %}My Dashboard{% endblock %}
+{% block participant_content %}
+<h2 class="section-title">My Dashboard</h2>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-4"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.total_registrations }}</div><div class="text-muted">Total Registrations</div></div></div>
+    <div class="col-6 col-lg-4"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.upcoming }}</div><div class="text-muted">Upcoming Events</div></div></div>
+    <div class="col-6 col-lg-4"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.attended }}</div><div class="text-muted">Attended Events</div></div></div>
+    <div class="col-6 col-lg-4"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.pending }}</div><div class="text-muted">Pending Events</div></div></div>
+    <div class="col-6 col-lg-4"><div class="card stat-card p-3 text-center"><div class="stat-value">{{ stats.feedback_count }}</div><div class="text-muted">Feedback Submitted</div></div></div>
+</div>
+
+<div class="table-card">
+    <h5 class="mb-3">Upcoming Registered Events</h5>
+    <table class="table table-sm">
+        <thead><tr><th>Event</th><th>Date</th><th>Venue</th></tr></thead>
+        <tbody>
+        {% for e in upcoming_events %}
+        <tr>
+            <td><a href="{{ url_for('events.event_details', event_id=e.event_id) }}">{{ e.event_name }}</a></td>
+            <td>{{ e.event_date.strftime('%d %b %Y') }}</td>
+            <td>{{ e.venue.venue_name }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-center text-muted">No upcoming registrations. <a href="{{ url_for('events.list_events') }}">Browse events</a>.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

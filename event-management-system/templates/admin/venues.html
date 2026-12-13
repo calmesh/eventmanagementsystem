@@ -1,0 +1,34 @@
+{% extends "admin/_layout.html" %}
+{% set active = 'venues' %}
+{% block title %}Manage Venues{% endblock %}
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="section-title mb-0">Venues</h2>
+    <a href="{{ url_for('admin.create_venue') }}" class="btn btn-primary"><i class="fa-solid fa-plus me-1"></i>Add Venue</a>
+</div>
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Name</th><th>Location</th><th>Capacity</th><th>Availability</th><th>Events</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for v in venues %}
+        <tr>
+            <td>{{ v.venue_name }}</td>
+            <td>{{ v.location }}</td>
+            <td>{{ v.capacity }}</td>
+            <td><span class="badge {{ 'text-bg-success' if v.availability_status == 'AVAILABLE' else 'text-bg-secondary' }}">{{ v.availability_status }}</span></td>
+            <td>{{ v.events.count() }}</td>
+            <td>
+                <a href="{{ url_for('admin.edit_venue', venue_id=v.venue_id) }}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></a>
+                <form method="POST" action="{{ url_for('admin.delete_venue', venue_id=v.venue_id) }}" class="d-inline" data-confirm="Delete this venue?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted">No venues yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

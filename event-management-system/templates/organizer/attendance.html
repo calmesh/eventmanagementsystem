@@ -1,0 +1,56 @@
+{% extends "organizer/_layout.html" %}
+{% set active = 'attendance' %}
+{% block title %}Attendance{% endblock %}
+{% block organizer_content %}
+<h2 class="section-title">Attendance</h2>
+<form method="GET" class="table-card mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-8">
+            <label class="form-label">Select Event</label>
+            <select name="event_id" class="form-select" onchange="this.form.submit()">
+                <option value="">-- Select an event --</option>
+                {% for e in my_event_list %}
+                <option value="{{ e.event_id }}" {% if selected_event_id == e.event_id %}selected{% endif %}>{{ e.event_name }} ({{ e.event_date.strftime('%d %b %Y') }})</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+</form>
+
+{% if selected_event_id %}
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Participant</th><th>Email</th><th>Current Status</th><th>Mark</th></tr></thead>
+        <tbody>
+        {% for r in registrations %}
+        <tr>
+            <td>{{ r.participant.name }}</td>
+            <td>{{ r.participant.email }}</td>
+            <td>
+                {% if r.attendance %}
+                    <span class="badge {{ 'text-bg-success' if r.attendance.attendance_status == 'PRESENT' else 'text-bg-danger' }}">{{ r.attendance.attendance_status }}</span>
+                {% else %}
+                    <span class="badge text-bg-secondary">Not Marked</span>
+                {% endif %}
+            </td>
+            <td>
+                <form method="POST" action="{{ url_for('organizer.mark_attendance', registration_id=r.registration_id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="status" value="PRESENT">
+                    <button type="submit" class="btn btn-sm btn-outline-success">Present</button>
+                </form>
+                <form method="POST" action="{{ url_for('organizer.mark_attendance', registration_id=r.registration_id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="status" value="ABSENT">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Absent</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted">No registered participants for this event.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

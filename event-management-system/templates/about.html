@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}About - EventHub{% endblock %}
+{% block content %}
+<div class="table-card">
+    <h2 class="section-title">About EventHub</h2>
+    <p>EventHub is a full-stack Event Management System built with Flask and MySQL as a demonstration
+    of core Database Management System (DBMS) concepts &mdash; including normalization, joins,
+    transactions, triggers, stored procedures, and role-based access control.</p>
+    <p>The platform supports three roles:</p>
+    <ul>
+        <li><strong>Admin</strong> &mdash; manages users, venues, categories, and oversees the entire system.</li>
+        <li><strong>Organizer</strong> &mdash; creates and manages events, tracks registrations, marks attendance, and reviews feedback.</li>
+        <li><strong>Participant</strong> &mdash; discovers events, registers, tracks attendance history, and submits feedback.</li>
+    </ul>
+</div>
+{% endblock %}

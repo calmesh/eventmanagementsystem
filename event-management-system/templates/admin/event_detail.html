@@ -1,0 +1,22 @@
+{% extends "admin/_layout.html" %}
+{% set active = 'events' %}
+{% block title %}Event Details{% endblock %}
+{% block admin_content %}
+<h2 class="section-title">{{ event.event_name }}</h2>
+<div class="table-card">
+    <table class="table">
+        <tr><th>Description</th><td>{{ event.description or '-' }}</td></tr>
+        <tr><th>Organizer</th><td>{{ event.organizer.name }} ({{ event.organizer.email }})</td></tr>
+        <tr><th>Category</th><td>{{ event.category.category_name }}</td></tr>
+        <tr><th>Venue</th><td>{{ event.venue.venue_name }} - {{ event.venue.location }}</td></tr>
+        <tr><th>Date</th><td>{{ event.event_date.strftime('%d %b %Y') }}</td></tr>
+        <tr><th>Time</th><td>{{ event.start_time.strftime('%I:%M %p') }} - {{ event.end_time.strftime('%I:%M %p') }}</td></tr>
+        <tr><th>Capacity</th><td>{{ event.capacity }}</td></tr>
+        <tr><th>Registered</th><td>{{ event.active_registration_count }}</td></tr>
+        <tr><th>Status</th><td><span class="badge badge-status-{{ event.status }}">{{ event.status }}</span></td></tr>
+        <tr><th>Average Rating</th><td>{{ event.average_rating or 'No ratings yet' }}</td></tr>
+    </table>
+    <a href="{{ url_for('admin.edit_event', event_id=event.event_id) }}" class="btn btn-primary">Edit Event</a>
+    <a href="{{ url_for('admin.events') }}" class="btn btn-outline-secondary">Back to Events</a>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Browse Events - EventHub{% endblock %}
+{% block content %}
+<h2 class="section-title">Browse Events</h2>
+
+<form method="GET" class="table-card mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Search</label>
+            <input type="text" name="q" value="{{ search }}" class="form-control" placeholder="Event name or description">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Category</label>
+            <select name="category_id" class="form-select">
+                <option value="">All Categories</option>
+                {% for c in categories %}
+                <option value="{{ c.category_id }}" {% if selected_category == c.category_id %}selected{% endif %}>{{ c.category_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Venue</label>
+            <select name="venue_id" class="form-select">
+                <option value="">All Venues</option>
+                {% for v in venues %}
+                <option value="{{ v.venue_id }}" {% if selected_venue == v.venue_id %}selected{% endif %}>{{ v.venue_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Date</label>
+            <input type="date" name="event_date" value="{{ selected_date }}" class="form-control">
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass me-1"></i>Search</button>
+        <a href="{{ url_for('events.list_events') }}" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
+<div class="row g-4">
+    {% for event in events %}
+    <div class="col-md-4">
+        <div class="card event-card p-3 d-flex flex-column">
+            <span class="badge badge-status-{{ event.status }} mb-2 align-self-start">{{ event.status }}</span>
+            <h5 class="card-title">{{ event.event_name }}</h5>
+            <p class="text-muted mb-1"><i class="fa-solid fa-tag me-1"></i>{{ event.category.category_name }}</p>
+            <p class="text-muted mb-1"><i class="fa-regular fa-calendar me-1"></i>{{ event.event_date.strftime('%d %b %Y') }}</p>
+            <p class="text-muted mb-1"><i class="fa-solid fa-location-dot me-1"></i>{{ event.venue.venue_name }}</p>
+            <p class="text-muted mb-2"><i class="fa-solid fa-chair me-1"></i>{{ event.available_seats }} seats left</p>
+            <a href="{{ url_for('events.event_details', event_id=event.event_id) }}" class="btn btn-sm btn-outline-primary mt-auto">View Details</a>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No events match your filters.</p>
+    {% endfor %}
+</div>
+{% endblock %}

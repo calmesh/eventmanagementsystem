@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="sidebar">
+            <h6 class="text-muted text-uppercase small px-2">Organizer Panel</h6>
+            <nav class="nav flex-column">
+                <a class="nav-link {{ 'active' if active == 'dashboard' }}" href="{{ url_for('organizer.dashboard') }}"><i class="fa-solid fa-gauge me-2"></i>Dashboard</a>
+                <a class="nav-link {{ 'active' if active == 'events' }}" href="{{ url_for('organizer.my_events') }}"><i class="fa-solid fa-calendar-days me-2"></i>My Events</a>
+                <a class="nav-link {{ 'active' if active == 'create' }}" href="{{ url_for('organizer.create_event') }}"><i class="fa-solid fa-plus me-2"></i>Create Event</a>
+                <a class="nav-link {{ 'active' if active == 'registrations' }}" href="{{ url_for('organizer.registrations') }}"><i class="fa-solid fa-clipboard-list me-2"></i>Registrations</a>
+                <a class="nav-link {{ 'active' if active == 'attendance' }}" href="{{ url_for('organizer.attendance') }}"><i class="fa-solid fa-clipboard-check me-2"></i>Attendance</a>
+                <a class="nav-link {{ 'active' if active == 'feedback' }}" href="{{ url_for('organizer.feedback') }}"><i class="fa-solid fa-star me-2"></i>Feedback</a>
+            </nav>
+        </div>
+    </div>
+    <div class="col-md-9">
+        {% block organizer_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

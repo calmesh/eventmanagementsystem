@@ -1,0 +1,101 @@
+{% extends "organizer/_layout.html" %}
+{% set active = 'events' %}
+{% block title %}Edit Event{% endblock %}
+{% block organizer_content %}
+<h2 class="section-title">Edit Event: {{ event.event_name }}</h2>
+
+{% if form %}
+<div class="table-card mb-4">
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="row g-3">
+            <div class="col-md-8">
+                {{ form.event_name.label(class="form-label") }}
+                {{ form.event_name(class="form-control") }}
+            </div>
+            <div class="col-md-4">
+                {{ form.status.label(class="form-label") }}
+                {{ form.status(class="form-select") }}
+            </div>
+            <div class="col-12">
+                {{ form.description.label(class="form-label") }}
+                {{ form.description(class="form-control", rows=3) }}
+            </div>
+            <div class="col-md-4">
+                {{ form.event_date.label(class="form-label") }}
+                {{ form.event_date(class="form-control") }}
+            </div>
+            <div class="col-md-4">
+                {{ form.start_time.label(class="form-label") }}
+                {{ form.start_time(class="form-control") }}
+            </div>
+            <div class="col-md-4">
+                {{ form.end_time.label(class="form-label") }}
+                {{ form.end_time(class="form-control") }}
+            </div>
+            <div class="col-md-4">
+                {{ form.capacity.label(class="form-label") }}
+                {{ form.capacity(class="form-control") }}
+            </div>
+            <div class="col-md-4">
+                {{ form.category_id.label(class="form-label") }}
+                {{ form.category_id(class="form-select") }}
+            </div>
+            <div class="col-md-4">
+                {{ form.venue_id.label(class="form-label") }}
+                {{ form.venue_id(class="form-select") }}
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+        <a href="{{ url_for('organizer.my_events') }}" class="btn btn-outline-secondary mt-3">Back</a>
+    </form>
+</div>
+<div class="text-center mb-3">
+    <a href="{{ url_for('organizer.manage_schedule', event_id=event.event_id) }}" class="btn btn-outline-primary btn-sm">
+        <i class="fa-solid fa-list-check me-1"></i>Manage Schedule
+    </a>
+</div>
+{% endif %}
+
+{% if schedule_form %}
+<div class="table-card">
+    <h5 class="mb-3">Schedule for {{ event.event_name }}</h5>
+    <table class="table table-sm mb-4">
+        <thead><tr><th>Activity</th><th>Description</th><th>Time</th></tr></thead>
+        <tbody>
+        {% for s in schedules %}
+        <tr><td>{{ s.activity_name }}</td><td>{{ s.description or '-' }}</td><td>{{ s.start_time.strftime('%I:%M %p') }} - {{ s.end_time.strftime('%I:%M %p') }}</td></tr>
+        {% else %}
+        <tr><td colspan="3" class="text-center text-muted">No schedule items yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h6>Add Schedule Item</h6>
+    <form method="POST" novalidate>
+        {{ schedule_form.hidden_tag() }}
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                {{ schedule_form.activity_name.label(class="form-label") }}
+                {{ schedule_form.activity_name(class="form-control") }}
+            </div>
+            <div class="col-md-4">
+                {{ schedule_form.description.label(class="form-label") }}
+                {{ schedule_form.description(class="form-control") }}
+            </div>
+            <div class="col-md-2">
+                {{ schedule_form.start_time.label(class="form-label") }}
+                {{ schedule_form.start_time(class="form-control") }}
+            </div>
+            <div class="col-md-2">
+                {{ schedule_form.end_time.label(class="form-label") }}
+                {{ schedule_form.end_time(class="form-control") }}
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary w-100"><i class="fa-solid fa-plus"></i></button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

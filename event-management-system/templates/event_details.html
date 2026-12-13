@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ event.event_name }} - EventHub{% endblock %}
+{% block content %}
+<div class="table-card mb-4">
+    <div class="d-flex justify-content-between align-items-start flex-wrap">
+        <div>
+            <span class="badge badge-status-{{ event.status }} mb-2">{{ event.status }}</span>
+            <h2 class="section-title mb-1">{{ event.event_name }}</h2>
+            <p class="text-muted mb-0"><i class="fa-solid fa-tag me-1"></i>{{ event.category.category_name }}</p>
+        </div>
+        {% if event.average_rating %}
+        <div class="text-end">
+            <div class="rating-stars fs-5">
+                {% for i in range(1,6) %}
+                    <i class="fa-{{ 'solid' if i <= event.average_rating|round(0, 'floor') else 'regular' }} fa-star"></i>
+                {% endfor %}
+            </div>
+            <small class="text-muted">{{ event.average_rating }} / 5 average rating</small>
+        </div>
+        {% endif %}
+    </div>
+
+    <hr>
+    <div class="row">
+        <div class="col-md-8">
+            <p>{{ event.description or "No description provided." }}</p>
+
+            {% if schedules %}
+            <h5 class="mt-4">Schedule</h5>
+            <ul class="list-group">
+                {% for s in schedules %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span><strong>{{ s.activity_name }}</strong> &mdash; {{ s.description or '' }}</span>
+                    <span class="text-muted">{{ s.start_time.strftime('%I:%M %p') }} - {{ s.end_time.strftime('%I:%M %p') }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        <div class="col-md-4">
+            <ul class="list-group mb-3">
+                <li class="list-group-item"><i class="fa-regular fa-calendar me-2"></i>{{ event.event_date.strftime('%A, %d %B %Y') }}</li>
+                <li class="list-group-item"><i class="fa-regular fa-clock me-2"></i>{{ event.start_time.strftime('%I:%M %p') }} - {{ event.end_time.strftime('%I:%M %p') }}</li>
+                <li class="list-group-item"><i class="fa-solid fa-location-dot me-2"></i>{{ event.venue.venue_name }} &mdash; {{ event.venue.location }}</li>
+                <li class="list-group-item"><i class="fa-solid fa-chair me-2"></i>{{ event.available_seats }} / {{ event.capacity }} seats available</li>
+                <li class="list-group-item"><i class="fa-solid fa-user-tie me-2"></i>Organized by {{ event.organizer.name }}</li>
+            </ul>
+
+            {% if current_user.is_authenticated and current_user.role == 'PARTICIPANT' %}
+                {% if event.status == 'PUBLISHED' %}
+                    {% if user_registration and user_registration.status == 'REGISTERED' %}
+                        <div class="alert alert-success">You are registered for this event.</div>
+                        <form method="POST" action="{{ url_for('events.cancel_registration', event_id=event.event_id) }}" data-confirm="Cancel your registration for this event?">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-outline-danger w-100 mb-2">Cancel Registration</button>
+                        </form>
+
+                        {% if not user_feedback %}
+                        <hr>
+                        <h6>Leave Feedback</h6>
+                        <form method="POST" action="{{ url_for('events.submit_feedback', event_id=event.event_id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <div class="mb-2">
+                                <select name="rating" class="form-select">
+                                    {% for i in range(1,6) %}<option value="{{ i }}">{{ i }} star{{ 's' if i > 1 }}</option>{% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <textarea name="comment" class="form-control" placeholder="Your comments (optional)"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Submit Feedback</button>
+                        </form>
+                        {% else %}
+                        <div class="alert alert-info mt-3">You rated this event {{ user_feedback.rating }}/5. Thanks for your feedback!</div>
+                        {% endif %}
+                    {% elif event.available_seats <= 0 %}
+                        <button class="btn btn-secondary w-100" disabled>Event Full</button>
+                    {% else %}
+                        <form method="POST" action="{{ url_for('events.register_for_event', event_id=event.event_id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-primary w-100">Register Now</button>
+                        </form>
+                    {% endif %}
+                {% endif %}
+            {% elif not current_user.is_authenticated %}
+                <a href="{{ url_for('auth.login', next=request.path) }}" class="btn btn-primary w-100">Login to Register</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
